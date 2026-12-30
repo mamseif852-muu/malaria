@@ -1,0 +1,79 @@
+﻿{
+  "overview": {
+    "definition": "Malaria is a life-threatening disease caused by Plasmodium parasites transmitted to people through the bites of infected female Anopheles mosquitoes. It is preventable and curable.",
+    "cause": "Five Plasmodium species cause malaria in humans: P. falciparum, P. vivax, P. malariae, P. ovale, and P. knowlesi. P. falciparum and P. vivax pose the greatest threat. P. falciparum is the deadliest and most prevalent in sub-Saharan Africa.",
+    "transmission": "Malaria spreads mainly through bites from infected female Anopheles mosquitoes, usually between dusk and dawn. It can also spread through blood transfusion, organ transplant, shared needles, or from mother to baby (congenital malaria), though these are less common."
+  },
+  "symptoms": {
+    "common": [
+      "Fever",
+      "Chills and sweats",
+      "Headache",
+      "Muscle or joint pain",
+      "Fatigue and weakness",
+      "Nausea and vomiting",
+      "Diarrhea",
+      "Abdominal pain",
+      "Loss of appetite"
+    ],
+    "timing": "Symptoms usually appear 10–15 days after the infective mosquito bite. Some species (P. vivax, P. ovale) can remain dormant in the liver and cause relapses weeks or months later.",
+    "severe": [
+      "Severe anemia",
+      "Difficulty breathing or rapid breathing",
+      "Cerebral malaria (confusion, seizures/convulsions, impaired consciousness, coma)",
+      "Severe vomiting or inability to keep fluids down",
+      "Dark or bloody urine",
+      "Jaundice (yellowing of skin or eyes)",
+      "Abnormal bleeding",
+      "Shock or very low blood pressure",
+      "High fever that does not respond"
+    ],
+    "emergency_note": "Severe malaria is a medical emergency, especially with P. falciparum. Seek urgent medical care immediately for danger signs such as convulsions, difficulty breathing, unconsciousness, repeated vomiting, or confusion."
+  },
+  "prevention": {
+    "vector_control": [
+      "Sleep under an insecticide-treated mosquito net (ITN/LLIN) every night.",
+      "Use indoor residual spraying (IRS) where recommended.",
+      "Use window screens, close doors at dusk, and reduce mosquito entry.",
+      "Eliminate standing water around homes (containers, gutters, tires) to reduce mosquito breeding.",
+      "Wear long-sleeved shirts and long pants, especially from dusk to dawn.",
+      "Apply EPA/WHO-recommended insect repellent (e.g., DEET, picaridin, IR3535, oil of lemon eucalyptus) on exposed skin as directed."
+    ],
+    "chemoprevention": [
+      "Intermittent preventive treatment in pregnancy (IPTp) with sulfadoxine-pyrimethamine (SP) in moderate to high transmission areas, as advised by local health guidelines.",
+      "Seasonal malaria chemoprevention (SMC) for children in certain high-transmission regions.",
+      "Perennial malaria chemoprevention (PMC) for young children in some settings per local policy.",
+      "Malaria prophylaxis for travelers to endemic areas: consult a clinician 2–4 weeks before travel for the right medicine (e.g., atovaquone-proguanil, doxycycline, mefloquine) based on destination, age, pregnancy, and medical history."
+    ],
+    "vaccines": "WHO recommends malaria vaccines (RTS,S/AS01 and R21/Matrix-M) for children living in malaria-endemic areas, as part of a comprehensive malaria control plan. Vaccination does not replace nets or other prevention measures."
+  },
+  "diagnosis": {
+    "methods": [
+      "Rapid diagnostic tests (RDTs) detect malaria antigens from a finger-prick blood sample and give results in about 15–20 minutes.",
+      "Microscopy (blood smear) examines blood under a microscope to confirm malaria, identify species, and measure parasite density."
+    ],
+    "advice": "Anyone with fever in or after travel to a malaria-endemic area should be tested promptly. Do not self-diagnose. Testing ensures correct treatment and helps prevent drug resistance."
+  },
+  "treatment": {
+    "general": "Malaria treatment depends on the parasite species, severity, patient age, pregnancy status, and local drug resistance patterns. Treatment should be prescribed by a qualified health professional after confirmed diagnosis when possible.",
+    "uncomplicated": "WHO recommends artemisinin-based combination therapies (ACTs) for uncomplicated P. falciparum malaria. Examples include artemether-lumefantrine, artesunate-amodiaquine, and others depending on local guidelines. P. vivax and P. ovale may also require primaquine or tafenoquine to prevent relapse (after checking G6PD status).",
+    "severe": "Severe malaria is a medical emergency requiring immediate treatment with intravenous artesunate (preferred) and supportive hospital care. Do not delay seeking care.",
+    "important": [
+      "Take the full course exactly as prescribed, even if you feel better.",
+      "Do not use leftover or unprescribed medicines.",
+      "Avoid counterfeit or substandard antimalarials; obtain medicines from trusted health facilities or pharmacies.",
+      "If symptoms worsen or do not improve within 24–48 hours of starting treatment, return to a health facility."
+    ]
+  },
+  "high_risk_groups": {
+    "children_under_5": "Young children have limited immunity and can deteriorate quickly. Prompt testing and treatment of fever are critical. Use ITNs nightly and follow local chemoprevention/vaccination schedules.",
+    "pregnant_women": "Malaria in pregnancy can cause maternal anemia, miscarriage, stillbirth, premature delivery, low birth weight, and maternal death. Pregnant women should sleep under ITNs, attend antenatal care, and take IPTp as recommended. They should seek care immediately for fever. Some antimalarials are not safe in pregnancy, so treatment must be guided by a clinician.",
+    "travelers": "Travelers from non-endemic areas have little or no immunity. Use prophylaxis when advised, prevent bites, and seek urgent care for fever during or after travel.",
+    "others": "People with HIV, older adults, and those with chronic illnesses may face higher risk of severe disease."
+  },
+  "myths_and_facts": [
+    "Myth: Malaria is caused by cold weather or dirty water. Fact: Malaria is caused by Plasmodium parasites transmitted by infected Anopheles mosquitoes.",
+    "Myth: You can catch malaria from another person like a cold. Fact: Malaria does not spread person-to-person through casual contact; it spreads through mosquito bites (and rarely blood exposure).",
+    "Myth: Herbal remedies can replace antimalarial drugs. Fact: Effective malaria treatment requires proven antimalarial medicines prescribed by a health professional."
+  ]
+}
