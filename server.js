@@ -5,14 +5,15 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { GoogleGenAI } = require('@google/genai');
 
 const app = express();
 app.use(express.json({ limit: '64kb' }));
 
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const genAI = GEMINI_API_KEY ? new GoogleGenerativeAI(GEMINI_API_KEY) : null;
+// @google/genai supports both legacy AIza... and newer AQ.... Gemini API keys.
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+const genAI = GEMINI_API_KEY ? new GoogleGenAI({ apiKey: GEMINI_API_KEY }) : null;
 
 // ----------------------------
 // Knowledge base (RAG source)
@@ -327,22 +328,18 @@ async function generateReply(message, category, history, langHint) {
 
   for (const modelName of orderedModels) {
     try {
-      const model = genAI.getGenerativeModel(
-        {
-          model: modelName,
-          systemInstruction: SYSTEM_PROMPT
-        },
-        { timeout: 25000 }
-      );
-      const result = await model.generateContent({
+      const result = await genAI.models.generateContent({
+        model: modelName,
         contents,
-        generationConfig: {
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
           temperature: 0.3,
           topP: 0.9,
-          maxOutputTokens: 2048
+          maxOutputTokens: 2048,
+          httpOptions: { timeout: 25000 }
         }
       });
-      const text = (result.response && result.response.text() || '').trim();
+      const text = (typeof result?.text === 'string' ? result.text : '').trim();
       if (text) {
         preferredModel = modelName;
         return text;
@@ -393,23 +390,19 @@ async function streamReply(message, category, history, langHint, onDelta, should
   for (const modelName of orderedModels) {
     let iterator = null;
     try {
-      const model = genAI.getGenerativeModel(
-        {
-          model: modelName,
-          systemInstruction: SYSTEM_PROMPT
-        },
-        { timeout: 20000 }
-      );
-      const result = await model.generateContentStream({
+      const responseStream = await genAI.models.generateContentStream({
+        model: modelName,
         contents,
-        generationConfig: {
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
           temperature: 0.3,
           topP: 0.9,
-          maxOutputTokens: 2048
+          maxOutputTokens: 2048,
+          httpOptions: { timeout: 20000 }
         }
       });
 
-      iterator = result.stream[Symbol.asyncIterator]();
+      iterator = responseStream[Symbol.asyncIterator]();
       while (true) {
         if (shouldStop && shouldStop()) break;
         const { value: chunk, done } = await nextWithTimeout(iterator, accumulated ? 30000 : 20000);

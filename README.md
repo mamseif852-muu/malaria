@@ -4,7 +4,7 @@ An intelligent Malaria Q&A web application powered by Google Gemini, with a loca
 
 ## Features
 
-- **Gemini-powered answers** via the official `@google/generative-ai` SDK
+- **Gemini-powered answers** via the official `@google/genai` SDK (supports both legacy `AIza...` and newer `AQ.`-prefixed API keys)
 - **RAG knowledge base** (`knowledge/malaria_facts.json`) with verified malaria facts injected into the prompt
 - **Per-session conversation memory** so follow-up questions work naturally
 - **Safety guardrails**
@@ -41,7 +41,7 @@ An intelligent Malaria Q&A web application powered by Google Gemini, with a loca
    npm install
    ```
 
-2. **Configure your API key** in `.env` (already present in this folder if provided):
+2. **Configure your API key** in `.env` (already present in this folder if provided). Both legacy `AIza...` keys and newer `AQ.`-prefixed keys from Google AI Studio are supported. Requires Node.js 22 or newer:
 
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
